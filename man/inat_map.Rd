@@ -4,12 +4,12 @@
 \alias{inat_map}
 \title{Plot iNaturalist observations}
 \usage{
-inat_map(data, map = "usa", subregion = ".", plot = TRUE)
+inat_map(data, map = "world", subregion = ".", plot = TRUE)
 }
 \arguments{
 \item{data}{data frame of iNaturalist observations.}
 
-\item{map}{the map area to plot, default is USA. See the same \code{map} argument in \code{\link[ggplot2]{map_data}} for available areas.}
+\item{map}{the map area to plot, default is \code{"world"}. Other basemaps available by default are \code{"france"}, \code{"italy"}, \code{"nz"} and \code{"usa"}. See the same \code{map} argument in \code{\link[ggplot2]{map_data}} for available areas.}
 
 \item{subregion}{the name of the subregion to plot. See the \code{region} argument in \code{\link[ggplot2]{map_data}} for more details.}
 

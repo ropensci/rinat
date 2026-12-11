@@ -1,5 +1,9 @@
 # rinat (development version)
 
+## Breaking changes
+
+* `inat_map()` now uses the `"world"` basemap by default instead of `"usa"`, so maps of observations outside the US are no longer cropped to it. Scripts that relied on the previous default will produce different maps; pass `map = "usa"` to keep the old behaviour. Other basemaps available by default are `"france"`, `"italy"` and `"nz"`. (#52)
+
 # rinat 0.1.10
 
 ## New features
