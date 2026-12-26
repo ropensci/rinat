@@ -12,10 +12,15 @@ get_inat_obs_user(username, maxresults = 100)
 \item{maxresults}{the maximum number of results to return}
 }
 \value{
-a list with full details on a given record
+A data frame of up to \code{maxresults} observations.
 }
 \description{
-Get all the observations of a specific iNaturalist user.
+Get observations from a specific iNaturalist user.
+}
+\details{
+The user endpoint excludes observations with obscured or private
+locations, including those hidden for the taxon's protection. A user's
+profile can therefore show a higher count.
 }
 \examples{
 \dontrun{
