@@ -52,7 +52,7 @@ element being the value ID (e.g. "2" for adult). Refer to the
 \item{bounds}{A bounding box of longitude (-180 to 180) and latitude (-90 to 90) to search
 within.  It is a vector in the form of southern latitude, western longitude, northern latitude,
 and eastern longitude. Alternatively supply an sf or sp object from which the bounding box will
-be derived.}
+be derived. Projected objects are transformed to WGS84 before taking the bounding box.}
 
 \item{photo_license}{Filter by photo license. Values can be CC variations ("CC0", "CC-BY", CC-BY-NC", "CC-BY-SA", "CC-BY-ND", "CC-BY-NC-SA", "CC-BY-NC-ND"), "any" (any CC licence), or "none" (all rights reserved). Note that an observation and its photos don't necessarily have the same licence.}
 
