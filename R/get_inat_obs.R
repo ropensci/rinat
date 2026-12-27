@@ -23,7 +23,7 @@
 #' @param bounds A bounding box of longitude (-180 to 180) and latitude (-90 to 90) to search
 #' within.  It is a vector in the form of southern latitude, western longitude, northern latitude,
 #' and eastern longitude. Alternatively supply an sf or sp object from which the bounding box will
-#' be derived.
+#' be derived. Projected objects are transformed to WGS84 before taking the bounding box.
 #' @param photo_license Filter by photo license. Values can be CC variations ("CC0", "CC-BY", CC-BY-NC", "CC-BY-SA", "CC-BY-ND", "CC-BY-NC-SA", "CC-BY-NC-ND"), "any" (any CC licence), or "none" (all rights reserved). Note that an observation and its photos don't necessarily have the same licence.
 #' @param maxresults The maximum number of results to return. Should not be
 #' a number higher than 10000.
@@ -176,28 +176,7 @@ get_inat_obs <- function(query = NULL, taxon_name = NULL, taxon_id = NULL,
   }
 
   if (!is.null(bounds)) {
-    if (inherits(bounds, "sf")) {
-      bounds_prep <- sf::st_bbox(bounds)
-      bounds <- c(
-        swlat = bounds_prep[2],
-        swlng = bounds_prep[1],
-        nelat = bounds_prep[4],
-        nelng = bounds_prep[3]
-      )
-    }
-    if (inherits(bounds, "Spatial")) {
-      bounds_prep <- sp::bbox(bounds)
-      bounds <- c(
-        swlat = bounds_prep[2, 1],
-        swlng = bounds_prep[1, 1],
-        nelat = bounds_prep[2, 2],
-        nelng = bounds_prep[1, 2]
-      )
-    }
-
-    if (length(bounds) != 4) {
-      stop("Bounding box specifications must have 4 coordinates.")
-    }
+    bounds <- inat_bbox(bounds)
     search <- paste0(
       search, "&swlat=", bounds[1], "&swlng=", bounds[2],
       "&nelat=", bounds[3], "&nelng=", bounds[4]
@@ -250,6 +229,27 @@ get_inat_obs <- function(query = NULL, taxon_name = NULL, taxon_id = NULL,
   } else {
     return(data_out)
   }
+}
+
+inat_bbox <- function(bounds) {
+  if (inherits(bounds, "sf")) {
+    if (isFALSE(sf::st_is_longlat(bounds))) {
+      bounds <- sf::st_transform(bounds, 4326)
+    }
+    box <- sf::st_bbox(bounds)
+    return(as.numeric(box[c("ymin", "xmin", "ymax", "xmax")]))
+  }
+  if (inherits(bounds, "Spatial")) {
+    if (isTRUE(sp::is.projected(bounds))) {
+      bounds <- sp::spTransform(bounds, sp::CRS("+proj=longlat +datum=WGS84"))
+    }
+    box <- sp::bbox(bounds)
+    return(c(box[2, 1], box[1, 1], box[2, 2], box[1, 2]))
+  }
+  if (length(bounds) != 4) {
+    stop("Bounding box specifications must have 4 coordinates.")
+  }
+  bounds
 }
 
 inat_handle <- function(x) {
